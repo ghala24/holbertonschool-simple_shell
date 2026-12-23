@@ -23,7 +23,8 @@ static int command_error(char *name, size_t number, char *command, int error)
 		message = "Permission denied";
 	else
 		message = strerror(error);
-	fprintf(stderr, "%s: %zu: %s: %s\n", name, number, command, message);
+	fprintf(stderr, "%s: %lu: %s: %s\n", name,
+		(unsigned long)number, command, message);
 	return (status);
 }
 
