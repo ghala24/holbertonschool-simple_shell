@@ -12,6 +12,10 @@
 extern char **environ;
 
 char **split_line(char *line);
+char *resolve_path(char *command);
+int builtin_env(void);
+void builtin_exit(char **args, char *line, int status);
+int command_error(char *name, size_t number, char *command, int error);
 int execute_command(char *path, char **args, char *name, size_t number);
 
 #endif

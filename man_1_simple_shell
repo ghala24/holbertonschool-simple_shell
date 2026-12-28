@@ -1,0 +1,33 @@
+.TH HSH 1 "December 2026" "Holberton School" "User Commands"
+.SH NAME
+hsh \- Simple Shell command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+The Simple Shell reads commands from standard input and
+executes external programs using fork, execve and waitpid.
+It supports direct executable paths and searches PATH for
+commands entered without a slash.
+Commands may contain whitespace-separated arguments.
+The shell supports interactive and non-interactive input.
+.SH BUILTINS
+.TP
+.B exit
+Terminate the shell without creating a child process.
+The exit command does not support arguments.
+.TP
+.B env
+Print the current environment, one variable per line.
+.SH EXAMPLES
+.nf
+./hsh
+($) ls -l
+($) /bin/echo hello
+($) env
+($) exit
+.fi
+.SH ERRORS
+Commands that cannot be found return status 127.
+Commands that cannot be executed return status 126.
+.SH AUTHORS
+Ghala and Joud Bin Ghadeer.

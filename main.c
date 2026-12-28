@@ -28,6 +28,7 @@ int main(int argc, char **argv)
 {
 	char *line = NULL;
 	char **args;
+	char *path;
 	size_t capacity = 0, number = 0;
 	int status = 0;
 
@@ -43,7 +44,25 @@ int main(int argc, char **argv)
 			break;
 		}
 		if (args[0] != NULL)
-			status = execute_command(args[0], args, argv[0], number);
+		{
+			if (strcmp(args[0], "exit") == 0)
+				builtin_exit(args, line, status);
+			else if (strcmp(args[0], "env") == 0)
+				status = builtin_env();
+			else
+			{
+				path = resolve_path(args[0]);
+				if (path == NULL)
+					status = command_error(argv[0], number,
+						args[0], errno);
+				else
+				{
+					status = execute_command(path, args,
+						argv[0], number);
+					free(path);
+				}
+			}
+		}
 		free(args);
 	}
 	free(line);
