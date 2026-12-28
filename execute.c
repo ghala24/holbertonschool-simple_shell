@@ -9,7 +9,7 @@
  *
  * Return: 127 for missing commands, otherwise 126.
  */
-static int command_error(char *name, size_t number, char *command, int error)
+int command_error(char *name, size_t number, char *command, int error)
 {
 	char *message;
 	int status = 126;
